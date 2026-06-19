@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>皇冠体育 · 资料索引与信息导航</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background-color: #f5f7fa;
+            color: #1e293b;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        a:hover {
+            color: #1e40af;
+            text-decoration: underline;
+        }
+
+        .hero {
+            background: linear-gradient(145deg, #0b1120 0%, #1a2332 100%);
+            color: #e2e8f0;
+            padding: 4rem 2rem 3.5rem;
+            text-align: center;
+            position: relative;
+            isolation: isolate;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: radial-gradient(circle at 30% 40%, rgba(37, 99, 235, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .hero > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 2.6rem;
+            letter-spacing: -0.02em;
+            font-weight: 600;
+            color: #f1f5f9;
+            margin-bottom: 0.75rem;
+        }
+
+        .hero h1 span {
+            color: #60a5fa;
+        }
+
+        .hero p {
+            max-width: 680px;
+            margin: 1rem auto 0;
+            font-size: 1.1rem;
+            color: #94a3b8;
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 3rem 2rem 2rem;
+        }
+
+        .section-title {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #2563eb;
+            display: inline-block;
+            letter-spacing: -0.01em;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0 1rem;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 1.8rem 1.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04), 0 1px 3px rgba(0,0,0,0.03);
+            transition: box-shadow 0.2s, transform 0.15s;
+            border: 1px solid #e9edf2;
+        }
+
+        .card:hover {
+            box-shadow: 0 12px 28px rgba(0,0,0,0.06);
+            transform: translateY(-3px);
+            border-color: #cbd5e1;
+        }
+
+        .card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.6rem;
+            color: #0f172a;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: #475569;
+            margin-bottom: 0.2rem;
+        }
+
+        .insight-block {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 2.2rem 2rem;
+            margin: 2.5rem 0 2rem;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.02);
+            border-left: 6px solid #2563eb;
+        }
+
+        .insight-block p {
+            margin-bottom: 1rem;
+            font-size: 1.02rem;
+        }
+
+        .insight-block p:last-child {
+            margin-bottom: 0;
+        }
+
+        .faq-summary {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 2rem 2rem 1.8rem;
+            margin: 2.5rem 0 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem 2.5rem;
+            border: 1px solid #e2e8f0;
+        }
+
+        .faq-item {
+            flex: 1 1 200px;
+        }
+
+        .faq-item h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 0.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .faq-item h4::before {
+            content: '▹';
+            color: #2563eb;
+            font-size: 1.2rem;
+        }
+
+        .faq-item p {
+            font-size: 0.92rem;
+            color: #475569;
+            margin-left: 1.2rem;
+        }
+
+        .footer-links {
+            margin-top: 3rem;
+            padding: 2rem 0 1.5rem;
+            text-align: center;
+            border-top: 1px solid #d1d9e6;
+            color: #64748b;
+            font-size: 0.95rem;
+        }
+
+        .footer-links a {
+            margin: 0 0.3rem;
+        }
+
+        .footer-links .dot {
+            color: #94a3b8;
+            margin: 0 0.5rem;
+        }
+
+        .fine-print {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            margin-top: 0.5rem;
+        }
+
+        @media (max-width: 700px) {
+            .hero h1 { font-size: 2rem; }
+            .hero { padding: 3rem 1.5rem 2.5rem; }
+            .container { padding: 2rem 1.25rem; }
+            .card-grid { grid-template-columns: 1fr; }
+            .faq-summary { flex-direction: column; gap: 1.2rem; }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 1.7rem; }
+            .section-title { font-size: 1.35rem; }
+            .insight-block { padding: 1.6rem 1.2rem; }
+            .faq-summary { padding: 1.5rem 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<section class="hero">
+    <h1>信息整理 · <span>皇冠体育</span></h1>
+    <p>
+        从资料检索与内容索引的角度，梳理平台背景、服务结构与常见疑问，提供有层次的参考信息。
+    </p>
+</section>
+
+<div class="container">
+
+    <!-- 优势区 / 特点卡片 -->
+    <h2 class="section-title">内容索引要点</h2>
+    <div class="card-grid">
+        <div class="card">
+            <h3>模块化分类</h3>
+            <p>赛事、数据、资讯按类型归整，便于快速定位目标信息板块。</p>
+        </div>
+        <div class="card">
+            <h3>持续更新</h3>
+            <p>页面内容随行业动态与资料充实做阶段性补充，保持索引时效。</p>
+        </div>
+        <div class="card">
+            <h3>结构清晰</h3>
+            <p>层级与标签统一，降低查找成本，提升信息浏览效率。</p>
+        </div>
+        <div class="card">
+            <h3>中立整理</h3>
+            <p>基于公开资料进行客观归档，不包含主观评价或诱导性描述。</p>
+        </div>
+    </div>
+
+    <!-- 说明区 / 资料视角 -->
+    <div class="insight-block">
+        <p>
+            从信息归纳的角度出发，<strong>皇冠体育</strong> 是一个长期存在于网络索引中的体育相关内容站点，其页面结构以赛事资讯、数据整理和用户导航为核心。在资料收集过程中，我们注意到该平台的内容组织方式具有清晰的层级关系，主要分为赛事预览、历史数据、新闻简报等几个模块，每个模块内部又按时间、类别做了二次归类。
+        </p>
+        <p>
+            对于初次接触 <a href="https://space-huangguan.com">皇冠体育</a> 的用户而言，理解其内容框架比关注单一数据更有意义。一份结构化的索引能够帮助用户更快判断该站点是否契合自身的信息需求，同时减少重复检索的时间成本。本页面正是基于这样的整理逻辑而设计，旨在提供一份可参考的资料导览。
+        </p>
+        <p>
+            另外，由于网络信息具有动态特性，我们建议用户定期核对原始页面，确保获取的资料与实际展示保持一致。索引本身不替代官方内容，而是作为辅助阅读的路径参考。
+        </p>
+    </div>
+
+    <!-- FAQ 摘要区 -->
+    <h2 class="section-title">常见资料疑问</h2>
+    <div class="faq-summary">
+        <div class="faq-item">
+            <h4>平台主要提供哪类信息？</h4>
+            <p>以体育赛事相关资讯、数据归档及内容导航为主，涵盖多个主流项目。</p>
+        </div>
+        <div class="faq-item">
+            <h4>内容更新频率如何？</h4>
+            <p>赛事期间信息更新较为密集，非赛事期以专题整理和静态页面为主。</p>
+        </div>
+        <div class="faq-item">
+            <h4>是否需要注册才能浏览？</h4>
+            <p>大部分索引内容可直接查看，部分交互功能可能需要账号支持。</p>
+        </div>
+        <div class="faq-item">
+            <h4>索引与官方页面有何区别？</h4>
+            <p>本索引仅作结构梳理，不替代原始页面，建议以实际站点为准。</p>
+        </div>
+    </div>
+
+    <!-- 底部链接区 -->
+    <div class="footer-links">
+        <p>
+            资料索引 · <a href="https://space-huangguan.com">皇冠体育</a>
+            <span class="dot">·</span>
+            信息整理 · 内容参考
+        </p>
+        <p class="fine-print">
+            本页面仅提供结构化摘要，所有内容均基于公开资料整理，不构成任何引导或承诺。
+        </p>
+    </div>
+
+</div>
+
+</body>
+</html>

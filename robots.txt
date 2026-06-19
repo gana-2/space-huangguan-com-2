@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://gana-2.github.io/space-huangguan-com-2/sitemap.xml
